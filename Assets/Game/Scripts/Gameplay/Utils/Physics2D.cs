@@ -5,7 +5,7 @@ namespace Game.Scripts.Gameplay.Utils
 {
     public static class Physics2D
     {
-        public static void CalculateBounce(IMovable obj1, IMovable obj2)
+        public static void CalculateBounce(Mover obj1, Mover obj2)
         {
             Vector2 normal = (obj2.Position - obj1.Position).normalized;
     

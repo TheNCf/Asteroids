@@ -4,16 +4,16 @@ namespace Game.Scripts.Gameplay.Movement
 {
     public class MovableRegistry
     {
-        private HashSet<IMovable> _movables = new();
+        private HashSet<Mover> _movables = new();
         
-        public IReadOnlyCollection<IMovable> Movables => _movables;
+        public IReadOnlyCollection<Mover> Movables => _movables;
         
-        public void Register(IMovable movable)
+        public void Register(Mover movable)
         {
             _movables.Add(movable);
         }
 
-        public void Unregister(IMovable movable)
+        public void Unregister(Mover movable)
         {
             _movables.Remove(movable);
         }

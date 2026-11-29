@@ -1,4 +1,5 @@
 using System;
+using Game.Scripts.Gameplay.Movement;
 using Zenject;
 
 namespace Game.Scripts.Gameplay.Weapons.Projectiles.Bullet
@@ -11,11 +12,11 @@ namespace Game.Scripts.Gameplay.Weapons.Projectiles.Bullet
         {
             _view = view;
             
-            Mover = new BulletMover(_view);
+            Mover = new Mover(_view.transform);
             Returner = new Returner(_view);
         }
         
         public Returner Returner { get; }
-        public BulletMover Mover { get; }
+        public Mover Mover { get; }
     }
 }

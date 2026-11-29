@@ -1,30 +1,30 @@
-using Game.Scripts.Gameplay.Movement;
 using UnityEngine;
 
-namespace Game.Scripts.Gameplay.Weapons.Projectiles.Bullet
+namespace Game.Scripts.Gameplay.Movement
 {
-    public class BulletMover : IMovable
+    public class Mover
     {
-        private readonly BulletView _bullet;
+        private readonly Transform _transform;
+        
         private Vector2 _position;
 
+        public Mover(Transform transform)
+        {
+            _transform = transform;
+        }
+        
         public Vector2 Position
         {
             get => _position;
             private set
             {
                 _position = value;
-                _bullet.transform.position = _position;
+                _transform.position = _position;
             }
         }
         
         public Vector2 Velocity { get; private set; }
 
-        public BulletMover(BulletView bulletView)
-        {
-            _bullet = bulletView;
-        }
-        
         public void Move(Vector2 delta)
         {
             Position += delta;

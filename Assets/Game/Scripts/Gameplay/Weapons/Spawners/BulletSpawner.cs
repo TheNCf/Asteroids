@@ -4,7 +4,7 @@ using Game.Scripts.Gameplay.Movement;
 using Game.Scripts.Gameplay.Weapons.Projectiles.Bullet;
 using UnityEngine;
 
-namespace Game.Scripts.Gameplay.Spawners
+namespace Game.Scripts.Gameplay.Weapons.Spawners
 {
     public class BulletSpawner
     {

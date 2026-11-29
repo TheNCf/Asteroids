@@ -5,43 +5,23 @@ using UnityEngine;
 
 namespace Game.Scripts.Gameplay.Player
 {
-    public class PlayerCharacterMovement : IMovable, IDisposable
+    public class PlayerCharacterMovement : IDisposable
     {
         private readonly MovableRegistry _registry;
         private readonly PlayerCharacterConfig _config;
-        private readonly PlayerCharacterView _playerCharacterView;
+        private readonly PlayerCharacterView _view;
+        
+        public Mover Mover { get; }
 
-        private Vector2 _position;
-
-        public PlayerCharacterMovement(MovableRegistry registry, PlayerCharacterConfig config, PlayerCharacterView playerCharacterView)
+        public PlayerCharacterMovement(MovableRegistry registry, PlayerCharacterConfig config, PlayerCharacterView view)
         {
             _registry = registry;
             _config = config;
-            _playerCharacterView = playerCharacterView;
+            _view = view;
+            
+            Mover = new Mover(_view.transform);
 
-            _registry.Register(this);
-        }
-
-        public Vector2 Position
-        {
-            get => _position;
-            private set
-            {
-                _position = value;
-                _playerCharacterView.transform.position = _position;
-            }
-        }
-        public Vector2 Velocity { get; private set; }
-        
-        public void Move(Vector2 delta)
-        {
-            Position += delta;
-        }
-
-        public void Move(float deltaX = 0, float deltaY = 0)
-        {
-            Vector2 delta = new Vector2(deltaX, deltaY);
-            Move(delta);
+            _registry.Register(Mover);
         }
 
         public void ChangeVelocity(Vector2 newVelocity)
@@ -49,17 +29,17 @@ namespace Game.Scripts.Gameplay.Player
             if (Mathf.Pow(_config.MaxSpeed, 2) < newVelocity.sqrMagnitude)
                 newVelocity = newVelocity.normalized * _config.MaxSpeed;
             
-            Velocity = newVelocity;
+            Mover.ChangeVelocity(newVelocity);
         }
 
         public void Rotate(float deltaAngle)
         {
-            _playerCharacterView.transform.Rotate(0, 0, deltaAngle);
+            _view.transform.Rotate(0, 0, deltaAngle);
         }
 
         public void Dispose()
         {
-            _registry.Unregister(this);
+            _registry.Unregister(Mover);
         }
     }
 }

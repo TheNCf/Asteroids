@@ -3,7 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Gameplay.Configs;
 using Game.Scripts.Gameplay.Player;
-using Game.Scripts.Gameplay.Spawners;
+using Game.Scripts.Gameplay.Weapons.Spawners;
 using UniRx;
 using UnityEngine;
 

@@ -1,6 +1,6 @@
 using Game.Scripts.Gameplay.Configs;
 using Game.Scripts.Gameplay.Player;
-using Game.Scripts.Gameplay.Spawners;
+using Game.Scripts.Gameplay.Weapons.Spawners;
 using UniRx;
 
 namespace Game.Scripts.Gameplay.Weapons

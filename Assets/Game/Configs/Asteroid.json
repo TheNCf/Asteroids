@@ -3,5 +3,6 @@
   "ChildCount" : 3,
   "DivisionsCount" : 2,
   "Speed" : 4.0,
+  "MaxAngularSpeed" : 360.0,
   "ChildSpeedFactor" : 1.5
 }

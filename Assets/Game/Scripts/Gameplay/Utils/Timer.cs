@@ -4,18 +4,18 @@ using Cysharp.Threading.Tasks;
 using UniRx;
 using UnityEngine;
 
-namespace Game.Scripts.Gameplay.Weapons
+namespace Game.Scripts.Gameplay.Utils
 {
-    public class CooldownTimer : IDisposable
+    public class Timer : IDisposable
     {
-        private float _duration = 0;
+        private readonly float _duration = 0;
         
         private readonly ReactiveProperty<bool> _isReady = new(true);
         private readonly ReactiveProperty<float> _progress = new(0f);
         
         private CancellationTokenSource _cts;
 
-        public CooldownTimer(float duration)
+        public Timer(float duration)
         {
             _duration = duration;
         }

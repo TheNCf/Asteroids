@@ -159,7 +159,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0.047169805, g: 0.047169805, b: 0.047169805, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -249,8 +249,10 @@ MonoBehaviour:
   _playerCharacterViewPrefab: {fileID: 7108840014404339299, guid: 419b1e976ff3942bfac105dd6b7959d5, type: 3}
   _bulletPrefab: {fileID: 3607989913346080961, guid: 3eef66d4b47ee41faaea2f0bfe9efa62, type: 3}
   _laserPrefab: {fileID: -4012362932360022023, guid: 30e4d1875f8a74692b13ef0f67d2c7dd, type: 3}
+  _asteroidPrefab: {fileID: 6921756775808846627, guid: 264804ab6a5ab425daf09fdc69a1a4e8, type: 3}
   _initialBulletPoolSize: 10
   _initialLaserPoolSize: 3
+  _initialAsteroidPoolSize: 15
 --- !u!114 &809055563
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,4 +1,7 @@
 using Game.Scripts.Core;
+using Game.Scripts.Gameplay.Enemies;
+using Game.Scripts.Gameplay.Enemies.Asteroid;
+using Game.Scripts.Gameplay.Enemies.Spawners;
 using Game.Scripts.Gameplay.Movement;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.Gameplay.Signals;
@@ -17,8 +20,10 @@ namespace Game.Scripts.Gameplay
         
         [SerializeField] private BulletView _bulletPrefab;
         [SerializeField] private LaserView _laserPrefab;
+        [SerializeField] private AsteroidView _asteroidPrefab;
         [SerializeField] private int _initialBulletPoolSize;
         [SerializeField] private int _initialLaserPoolSize;
+        [SerializeField] private int _initialAsteroidPoolSize;
 
         public override void InstallBindings()
         {
@@ -34,16 +39,48 @@ namespace Game.Scripts.Gameplay
             BindBulletPool();
             BindBulletSpawner();
             BindMachineGun();
+            
             BindLaserPool();
+            BindLaserSpawner();
+            BindLaserGun();
+            
+            BindWeaponInputHandler();
+            
+            BindAsteroidPool();
+            BindAsteroidSpawner();
+            BindAsteroidGenerator();
+        }
+
+        private void BindAsteroidGenerator()
+        {
             Container
-                .BindInterfacesAndSelfTo<LaserSpawner>()
+                .BindInterfacesAndSelfTo<AsteroidGenerator>()
                 .AsSingle()
                 .NonLazy();
+        }
+
+        private void BindAsteroidSpawner()
+        {
+            Container
+                .BindInterfacesAndSelfTo<AsteroidSpawner>()
+                .AsSingle()
+                .NonLazy();
+        }
+
+        private void BindLaserGun()
+        {
             Container
                 .BindInterfacesAndSelfTo<LaserGun>()
                 .AsSingle()
                 .NonLazy();
-            BindWeaponInputHandler();
+        }
+
+        private void BindLaserSpawner()
+        {
+            Container
+                .BindInterfacesAndSelfTo<LaserSpawner>()
+                .AsSingle()
+                .NonLazy();
         }
 
         private void BindWeaponInputHandler()
@@ -92,6 +129,19 @@ namespace Game.Scripts.Gameplay
                     _initialLaserPoolSize,
                     laser => laser.Activate(),
                     laser => laser.ResetObject()
+                ))
+                .AsSingle();
+        }
+        
+        private void BindAsteroidPool()
+        {
+            Container.Bind<ObjectPool<AsteroidView>>()
+                .FromMethod(_ => ObjectPoolFactory.CreateMonoPool(
+                    Container,
+                    _asteroidPrefab,
+                    _initialAsteroidPoolSize,
+                    asteroid => asteroid.Activate(),
+                    asteroid => asteroid.ResetObject()
                 ))
                 .AsSingle();
         }

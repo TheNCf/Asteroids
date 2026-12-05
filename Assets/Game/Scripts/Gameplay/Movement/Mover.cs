@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Gameplay.Movement
 {
-    public class Mover
+    public class Mover : IMovable
     {
         private readonly Transform _transform;
         
@@ -24,6 +24,7 @@ namespace Game.Scripts.Gameplay.Movement
         }
         
         public Vector2 Velocity { get; private set; }
+        public float AngularVelocity { get; private set; }
 
         public void Move(Vector2 delta)
         {
@@ -36,14 +37,24 @@ namespace Game.Scripts.Gameplay.Movement
             Move(delta);
         }
 
-        public void SetPosition(Vector2 position)
+        public void Rotate(float angleDelta)
+        {
+            _transform.rotation *= Quaternion.Euler(0, 0, angleDelta);
+        }
+
+        public void ChangePosition(Vector2 position)
         {
             Position = position;
         }
 
-        public void ChangeVelocity(Vector2 newVelocity)
+        public void ChangeVelocity(Vector2 velocity)
         {
-            Velocity = newVelocity;
+            Velocity = velocity;
+        }
+
+        public void ChangeAngularVelocity(float angularVelocity)
+        {
+            AngularVelocity = angularVelocity;
         }
     }
 }

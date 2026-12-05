@@ -6,6 +6,7 @@ using Game.Scripts.Gameplay.Player;
 using Game.Scripts.Gameplay.Weapons.Spawners;
 using UniRx;
 using UnityEngine;
+using Timer = Game.Scripts.Gameplay.Utils.Timer;
 
 namespace Game.Scripts.Gameplay.Weapons
 {
@@ -15,7 +16,7 @@ namespace Game.Scripts.Gameplay.Weapons
         private BulletSpawner _bulletSpawner;
         private PlayerCharacterView _characterView;
 
-        private CooldownTimer _cooldownTimer;
+        private Timer _timer;
         
         public MachineGun(BulletSpawner bulletSpawner, MachineGunConfig config, PlayerCharacterView characterView)
         {
@@ -23,11 +24,11 @@ namespace Game.Scripts.Gameplay.Weapons
             _config = config;
             _characterView = characterView;
 
-            _cooldownTimer = new CooldownTimer(_config.ReloadTime);
+            _timer = new Timer(_config.ReloadTime);
         }
         
-        public IReadOnlyReactiveProperty<bool> IsReady => _cooldownTimer.IsReady;
-        public IReadOnlyReactiveProperty<float> CooldownProgress => _cooldownTimer.Progress;
+        public IReadOnlyReactiveProperty<bool> IsReady => _timer.IsReady;
+        public IReadOnlyReactiveProperty<float> CooldownProgress => _timer.Progress;
         
         public void Fire()
         {
@@ -36,7 +37,7 @@ namespace Game.Scripts.Gameplay.Weapons
             
             _bulletSpawner.Spawn(_characterView.transform.position, _characterView.transform.right);
             
-            _cooldownTimer.Start();
+            _timer.Start();
         }
 
         public void Dispose()

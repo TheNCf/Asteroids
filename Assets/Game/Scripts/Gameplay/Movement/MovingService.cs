@@ -23,6 +23,7 @@ namespace Game.Scripts.Gameplay.Movement
         public void Tick()
         {
             CalculatePositions();
+            CalculateRotations();
         }
 
         private void CalculatePositions()
@@ -31,17 +32,25 @@ namespace Game.Scripts.Gameplay.Movement
             {
                 movable.Move(movable.Velocity * Time.deltaTime);
                 
-                if (movable.Position.x > _worldExtents.x)
+                if (movable.Position.x > _worldExtents.x && movable.Velocity.x > 0)
                     movable.Move(-_worldConfig.Width, 0);
                 
-                if (movable.Position.x < -_worldExtents.x)
+                if (movable.Position.x < -_worldExtents.x && movable.Velocity.x < 0)
                     movable.Move(_worldConfig.Width, 0);
                 
-                if (movable.Position.y > _worldExtents.y)
+                if (movable.Position.y > _worldExtents.y && movable.Velocity.y > 0)
                     movable.Move(0, -_worldConfig.Height);
                 
-                if (movable.Position.y < -_worldExtents.y)
+                if (movable.Position.y < -_worldExtents.y && movable.Velocity.y < 0)
                     movable.Move(0, _worldConfig.Height);
+            }
+        }
+
+        private void CalculateRotations()
+        {
+            foreach (var movable in _registry.Movables)
+            {
+                movable.Rotate(movable.AngularVelocity * Time.deltaTime);
             }
         }
     }

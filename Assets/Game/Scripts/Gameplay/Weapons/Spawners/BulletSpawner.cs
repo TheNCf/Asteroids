@@ -25,7 +25,7 @@ namespace Game.Scripts.Gameplay.Weapons.Spawners
             BulletView view = _pool.Get();
             
             view.transform.right = direction;
-            view.Bullet.Mover.SetPosition(position);
+            view.Bullet.Mover.ChangePosition(position);
             view.Bullet.Mover.ChangeVelocity(direction.normalized * _bulletConfig.Speed);
             _movableRegistry.Register(view.Bullet.Mover);
             

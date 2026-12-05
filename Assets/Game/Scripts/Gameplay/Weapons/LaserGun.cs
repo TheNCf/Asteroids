@@ -1,5 +1,6 @@
 using Game.Scripts.Gameplay.Configs;
 using Game.Scripts.Gameplay.Player;
+using Game.Scripts.Gameplay.Utils;
 using Game.Scripts.Gameplay.Weapons.Spawners;
 using UniRx;
 
@@ -11,12 +12,12 @@ namespace Game.Scripts.Gameplay.Weapons
         private readonly PlayerCharacterView _characterView;
         private readonly LaserSpawner _spawner;
         
-        private readonly CooldownTimer _fireCooldown;
-        private readonly CooldownTimer _rechargeTimer;
+        private readonly Timer _reloadTimer;
+        private readonly Timer _rechargeTimer;
         
         private readonly ReactiveProperty<int> _charges = new(0);
         
-        private CompositeDisposable _disposables = new CompositeDisposable();
+        private readonly CompositeDisposable _disposables = new CompositeDisposable();
         
         public LaserGun(LaserGunConfig config, PlayerCharacterView characterView, LaserSpawner spawner)
         {
@@ -24,15 +25,15 @@ namespace Game.Scripts.Gameplay.Weapons
             _characterView = characterView;
             _spawner = spawner;
 
-            _fireCooldown = new CooldownTimer(_config.Cooldown);
-            _rechargeTimer = new CooldownTimer(_config.ReloadTime);
+            _reloadTimer = new Timer(_config.Cooldown);
+            _rechargeTimer = new Timer(_config.ReloadTime);
             _charges.Value = _config.MaxAmount;
             
             InitializeRechargeLogic();
         }
         
-        public IReadOnlyReactiveProperty<bool> IsReady => _fireCooldown.IsReady;
-        public IReadOnlyReactiveProperty<float> CooldownProgress => _fireCooldown.Progress;
+        public IReadOnlyReactiveProperty<bool> IsReady => _reloadTimer.IsReady;
+        public IReadOnlyReactiveProperty<float> CooldownProgress => _reloadTimer.Progress;
         public IReadOnlyReactiveProperty<float> RechargeProgress => _rechargeTimer.Progress;
         public IReadOnlyReactiveProperty<int> Charges => _charges;
         
@@ -44,13 +45,13 @@ namespace Game.Scripts.Gameplay.Weapons
             _charges.Value--;
             _spawner.Spawn(_characterView.transform.position, _characterView.transform.right);
             
-            _fireCooldown.Start();
+            _reloadTimer.Start();
         }
 
         public void Dispose()
         {
             _disposables.Dispose();
-            _fireCooldown.Dispose();
+            _reloadTimer.Dispose();
             _rechargeTimer.Dispose();
             _charges.Dispose();
         }

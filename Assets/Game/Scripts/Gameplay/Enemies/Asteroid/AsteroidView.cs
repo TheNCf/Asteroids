@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Gameplay.Enemies.Asteroid
 {
-    public class AsteroidView : MonoBehaviour, IPoolableObject
+    public class AsteroidView : MonoBehaviour, IPoolableObject, IEnemy
     {
         public event Action<Collider2D> TriggerEntered;
         
@@ -28,6 +28,7 @@ namespace Game.Scripts.Gameplay.Enemies.Asteroid
         public void ResetObject()
         {
             gameObject.SetActive(false);
+            gameObject.transform.localScale = Vector3.one;
         }
     }
 }

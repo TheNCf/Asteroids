@@ -12,16 +12,18 @@ namespace Game.Scripts.Gameplay.Enemies
     {
         private readonly AsteroidSpawner _asteroidSpawner;
         private readonly WorldConfig _worldConfig;
+        private readonly AsteroidConfig _asteroidConfig;
 
         private readonly Timer _timer;
         
         private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
-        public AsteroidGenerator(AsteroidSpawner asteroidSpawner, WorldConfig worldConfig)
+        public AsteroidGenerator(AsteroidSpawner asteroidSpawner, WorldConfig worldConfig, AsteroidConfig asteroidConfig)
         {
             _asteroidSpawner = asteroidSpawner;
             _worldConfig = worldConfig;
-            
+            _asteroidConfig = asteroidConfig;
+
             _timer = new Timer(_worldConfig.AsteroidSpawnDelay);
             
             InitializeGeneration();
@@ -44,7 +46,28 @@ namespace Game.Scripts.Gameplay.Enemies
         private void GenerateAsteroid()
         {
             Vector2 position = GetRandomPosition();
-            _asteroidSpawner.Spawn(position);
+            AsteroidView asteroidView = _asteroidSpawner.Spawn(position, 0);
+            asteroidView.Asteroid.Destroyed += OnDestroyed;
+        }
+        
+        private void OnDestroyed(AsteroidView view)
+        {
+            _asteroidSpawner.Return(view);
+            view.Asteroid.Destroyed -= OnDestroyed;
+            int generation = view.Asteroid.Generation;
+            
+            if (generation >= 2)
+                return;
+            
+            int newGeneration = generation + 1;
+            
+            for (int i = 0; i < _asteroidConfig.ChildCount; i++)
+            {
+                AsteroidView child = _asteroidSpawner.Spawn(view.Asteroid.Mover.Position, newGeneration);
+                child.Asteroid.Destroyed += OnDestroyed;
+                
+                Debug.Log(view.gameObject.name + " Spawned asteroid of " + newGeneration + " generation");
+            }
         }
 
         private Vector2 GetRandomPosition()

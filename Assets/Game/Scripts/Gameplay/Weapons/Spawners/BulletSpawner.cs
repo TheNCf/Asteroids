@@ -31,17 +31,22 @@ namespace Game.Scripts.Gameplay.Weapons.Spawners
             
             view.Bullet.Returner.Activate(_bulletConfig.TimeToLive);
             view.Bullet.Returner.Expired += Return;
+            view.Bullet.Destroyed += Return;
             
             return view;
         }
 
         private void Return(IPoolableObject poolableObject)
         {
-            if (poolableObject is BulletView bullet == false)
+            if (poolableObject is BulletView bulletView == false)
                 return;
             
-            _movableRegistry.Unregister(bullet.Bullet.Mover);
-            _pool.Release(bullet);
+            _movableRegistry.Unregister(bulletView.Bullet.Mover);
+            bulletView.Bullet.Returner.Expired -= Return;
+            bulletView.Bullet.Destroyed -= Return;
+            
+            bulletView.Bullet.Returner.Dispose();
+            _pool.Release(bulletView);
         }
     }
 }

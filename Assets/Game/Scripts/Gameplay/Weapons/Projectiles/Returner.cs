@@ -9,7 +9,7 @@ namespace Game.Scripts.Gameplay.Weapons.Projectiles
     public class Returner
     {
         private readonly IPoolableObject _poolableObject;
-        private readonly CancellationTokenSource _cts = new();
+        private CancellationTokenSource _cts = new();
 
         private float _lifeTime;
         
@@ -24,9 +24,24 @@ namespace Game.Scripts.Gameplay.Weapons.Projectiles
 
         public void Activate(float lifeTime)
         {
+            CancelTimer();
+            
             _lifeTime = lifeTime;
             _isExpired = false;
+            _cts = new();
+            
             StartLifeTimerAsync(_cts.Token).Forget();
+        }
+        
+        private void CancelTimer()
+        {
+            if (_cts == null) return;
+
+            if (!_cts.IsCancellationRequested)
+                _cts.Cancel();
+
+            _cts.Dispose();
+            _cts = null;
         }
 
         private async UniTaskVoid StartLifeTimerAsync(CancellationToken token)
@@ -51,10 +66,7 @@ namespace Game.Scripts.Gameplay.Weapons.Projectiles
         
         public void Dispose()
         {
-            if (!_cts.IsCancellationRequested)
-                _cts.Cancel();
-                
-            _cts.Dispose();
+            CancelTimer();
         }
     }
 }

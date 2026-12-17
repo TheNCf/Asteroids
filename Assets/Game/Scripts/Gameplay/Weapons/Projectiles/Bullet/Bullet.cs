@@ -27,7 +27,7 @@ namespace Game.Scripts.Gameplay.Weapons.Projectiles.Bullet
 
         private void OnCollision(Collider2D collider)
         {
-            if (collider.TryGetComponent(out IEnemy _))
+            if (collider.TryGetComponent(out IEnemyView _))
                 Destroyed?.Invoke(_view);
         }
     }

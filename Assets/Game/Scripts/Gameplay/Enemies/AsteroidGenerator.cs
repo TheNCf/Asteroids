@@ -50,8 +50,10 @@ namespace Game.Scripts.Gameplay.Enemies
             asteroidView.Asteroid.Destroyed += OnDestroyed;
         }
         
-        private void OnDestroyed(AsteroidView view)
+        private void OnDestroyed(IEnemyView enemyView)
         {
+            AsteroidView view = enemyView as AsteroidView; 
+            
             _asteroidSpawner.Return(view);
             view.Asteroid.Destroyed -= OnDestroyed;
             int generation = view.Asteroid.Generation;

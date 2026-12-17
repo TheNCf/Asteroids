@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace Game.Scripts.Gameplay.Enemies.Asteroid
 {
-    public class Asteroid
+    public class Asteroid : IEnemy
     {
         private AsteroidView _view;
 
-        public event Action<AsteroidView> Destroyed;
+        public event Action<IEnemyView> Destroyed;
         
         public Asteroid(AsteroidView view)
         {

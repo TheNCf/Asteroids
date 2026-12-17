@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Gameplay.Enemies.Asteroid
 {
-    public class AsteroidView : MonoBehaviour, IPoolableObject, IEnemy
+    public class AsteroidView : MonoBehaviour, IPoolableObject, IEnemyView
     {
         public event Action<Collider2D> TriggerEntered;
         

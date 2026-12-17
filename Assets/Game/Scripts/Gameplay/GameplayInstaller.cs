@@ -2,6 +2,7 @@ using Game.Scripts.Core;
 using Game.Scripts.Gameplay.Enemies;
 using Game.Scripts.Gameplay.Enemies.Asteroid;
 using Game.Scripts.Gameplay.Enemies.Spawners;
+using Game.Scripts.Gameplay.Enemies.UFO;
 using Game.Scripts.Gameplay.Movement;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.Gameplay.Signals;
@@ -21,9 +22,11 @@ namespace Game.Scripts.Gameplay
         [SerializeField] private BulletView _bulletPrefab;
         [SerializeField] private LaserView _laserPrefab;
         [SerializeField] private AsteroidView _asteroidPrefab;
+        [SerializeField] private UfoView _ufoPrefab;
         [SerializeField] private int _initialBulletPoolSize;
         [SerializeField] private int _initialLaserPoolSize;
         [SerializeField] private int _initialAsteroidPoolSize;
+        [SerializeField] private int _initialUfoPoolSize;
 
         public override void InstallBindings()
         {
@@ -49,6 +52,17 @@ namespace Game.Scripts.Gameplay
             BindAsteroidPool();
             BindAsteroidSpawner();
             BindAsteroidGenerator();
+            
+            BindUfoPool();
+            BindUfoSpawner();
+        }
+
+        private void BindUfoSpawner()
+        {
+            Container
+                .Bind<UfoSpawner>()
+                .AsSingle()
+                .NonLazy();
         }
 
         private void BindAsteroidGenerator()
@@ -145,6 +159,19 @@ namespace Game.Scripts.Gameplay
                 ))
                 .AsSingle();
         }
+        
+        private void BindUfoPool()
+        {
+            Container.Bind<ObjectPool<UfoView>>()
+                .FromMethod(_ => ObjectPoolFactory.CreateMonoPool(
+                    Container,
+                    _ufoPrefab,
+                    _initialUfoPoolSize,
+                    ufo => ufo.Activate(),
+                    ufo => ufo.ResetObject()
+                ))
+                .AsSingle();
+        }
 
         private void BindPlayerCharacterMovementInputHandler()
         {
@@ -165,7 +192,7 @@ namespace Game.Scripts.Gameplay
         private IfNotBoundBinder BindPlayerCharacterView()
         {
             return Container
-                .Bind<PlayerCharacterView>()
+                .BindInterfacesAndSelfTo<PlayerCharacterView>()
                 .FromComponentInNewPrefab(_playerCharacterViewPrefab)
                 .AsSingle()
                 .NonLazy();
